@@ -1,0 +1,24 @@
+{
+  "replacements": {
+    "king": "K",
+    "queen": "Q",
+    "rook": "R",
+    "bishop": "B",
+    "knight": "N",
+    "pawn": "P"
+  },
+  "source_glyphs": {
+    "\u2654": "king",
+    "\u2655": "queen",
+    "\u2656": "rook",
+    "\u2657": "bishop",
+    "\u2658": "knight",
+    "\u2659": "pawn",
+    "\u265a": "king",
+    "\u265b": "queen",
+    "\u265c": "rook",
+    "\u265d": "bishop",
+    "\u265e": "knight",
+    "\u265f": "pawn"
+  }
+}

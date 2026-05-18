@@ -1,0 +1,20 @@
+{
+  "manual_mvp": {
+    "description": "Selecao manual e deteccao textual de simbolos Unicode extraiveis.",
+    "mode": "manual",
+    "default_dpi": 180,
+    "confidence_threshold": 0.9
+  },
+  "template_matching": {
+    "description": "Pipeline OpenCV para fontes consistentes. Requer templates por glifo.",
+    "mode": "opencv_template",
+    "default_dpi": 300,
+    "confidence_threshold": 0.85
+  },
+  "torch_detector": {
+    "description": "Detector PyTorch futuro para glifos pequenos em PDFs variados.",
+    "mode": "torch_detector",
+    "default_dpi": 300,
+    "confidence_threshold": 0.95
+  }
+}

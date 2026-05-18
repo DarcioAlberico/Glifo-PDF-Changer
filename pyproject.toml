@@ -1,0 +1,67 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "glifo-pdf-changer"
+version = "0.1.0"
+description = "Aplicativo para substituir glifos de xadrez em PDFs por letras ou simbolos."
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = [
+  "PySide6; python_version >= '3.9'",
+  "PyQt6; python_version < '3.9'",
+  "PyMuPDF",
+  "opencv-python",
+  "numpy",
+  "Pillow",
+  "fonttools",
+  "pydantic",
+  "rich"
+]
+
+[project.optional-dependencies]
+gui-fallback = [
+  "PyQt6"
+]
+ml = [
+  "torch",
+  "torchvision"
+]
+ocr = [
+  "python-doctr[torch,viz]",
+  "ocrmypdf",
+  "pytesseract"
+]
+dev = [
+  "pytest",
+  "pytest-qt",
+  "ruff",
+  "mypy"
+]
+
+[project.scripts]
+glifo-pdf-changer = "app.main:main"
+glifo-pdf-cli = "app.cli:main"
+glifo-train-classifier = "app.training.train_classifier:main"
+
+[tool.setuptools]
+packages = [
+  "app",
+  "app.ui",
+  "app.pdf",
+  "app.vision",
+  "app.training",
+  "app.ocr",
+  "app.replacement"
+]
+
+[tool.setuptools.package-data]
+app = ["config/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py38"
